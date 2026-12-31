@@ -4,7 +4,7 @@ Contributors: magazine3
 Donate link: https://paypal.me/kaludi
 Tags: localization, multilanguage, multilingual, translation, translate
 Requires at least: 4.7
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.4.36
 Requires PHP: 5.6.20
 License: GPL2
