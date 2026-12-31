@@ -5,7 +5,7 @@ Donate link: https://paypal.me/kaludi
 Tags: localization, multilanguage, multilingual, translation, translate
 Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 2.4.36
+Stable tag: 2.4.37
 Requires PHP: 5.6.20
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -257,6 +257,10 @@ If you have opened several browser tabs for editing this post in different langu
 
 == Changelog ==
 
+= 2.4.37 =
+- Fixed: Language switcher issue #286
+- Tested: Tested with wordpress 7.2 #296
+
 = 2.4.36 =
 - Enhancement: Added Black Friday / Cyber Monday promotional banner #294
 
@@ -352,14 +356,5 @@ If you have opened several browser tabs for editing this post in different langu
 - enhancement Added re-translate option for taxonomies #197
 - feature Added an option to exclude page/post from auto translation #200 (Pro)
 - fixed Featured image issue on block editor #203
-
-= 2.4.21 =
-- fixed Rankmath title translation improvement #177
-- fixed Flag translation issue on products #185
-- fixed Memory size limit improvement #189
-- feature XLIFF export compatibility with ACF fields on post/pages #190
-- feature Added Bulk Translation Option for Tag and Categories #191
-- fixed Retranslation issue with Elementor pages #192
-- fixed Code improvement for duplicate queries #194
 
 All changelog available on [GitHub](https://github.com/ahmedkaludi/wp-multilang/releases).
