@@ -25,8 +25,9 @@ jQuery(document).ready(function($){
                 		listUl.children('li').each(function(){
                 			let $li = $(this);
                 			let $child = $li.children('a, span');
-                			let lang = $child.data('lang');
-                			let langUrl = (response && response[lang]) ? response[lang] : '';
+                			let lang = $child.attr('data-lang') || $child.data('lang');
+                			let currentHref = $child.is('a') ? ($child.attr('href') || '') : '';
+                			let langUrl = (response && lang && response[lang]) ? response[lang] : currentHref;
 
                 			if(currentLang && lang === currentLang){
                 				$li.addClass('active');
@@ -103,16 +104,22 @@ jQuery(document).ready(function($){
                 		// Update URLs in the dropdown list
                 		$dropdownUl.find('a').each(function(){
                 			let lang = $(this).attr('data-lang') || $(this).data('lang');
-                			let langUrl = (response && response[lang]) ? response[lang] : '';
-                			$(this).attr('href', langUrl);
+                			let currentHref = $(this).attr('href') || '';
+                			let langUrl = (response && lang && response[lang]) ? response[lang] : currentHref;
+                			if(langUrl){
+                				$(this).attr('href', langUrl);
+                			}
                 		});
                 	});
 
 					if(selectSwitcher.length > 0){
 						$('.wpm-language-switcher option').each(function(i, e){
-							var lang = $(this).data('lang');
-							let langUrl = (response && response[lang]) ? response[lang] : '';
-							$(this).attr('value', langUrl);
+							var lang = $(this).attr('data-lang') || $(this).data('lang');
+							let currentVal = $(this).attr('value') || '';
+							let langUrl = (response && lang && response[lang]) ? response[lang] : currentVal;
+							if(langUrl){
+								$(this).attr('value', langUrl);
+							}
 							if(currentLang && lang === currentLang){
 								$(this).prop('selected', true);
 							}
@@ -125,6 +132,8 @@ jQuery(document).ready(function($){
 
 	$(document).on('change', '.wpm-language-switcher.wpm-switcher-select, .wpm-language-switcher .wpm-switcher-select', function(e){
 		let selectedOpt = $(this).val();
-		window.location.href = selectedOpt;
+		if(selectedOpt){
+			window.location.href = selectedOpt;
+		}
 	});
 });
